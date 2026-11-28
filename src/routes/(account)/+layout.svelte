@@ -12,7 +12,7 @@
 </script>
 
 <Sidebar.Provider>
-	<AppSidebar {user} {organizations} />
+	<AppSidebar {user} {organizations} studioUrl={data.studioUrl} />
 	<Sidebar.Inset>
 		<header
 			class="flex h-16 shrink-0 items-center gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"

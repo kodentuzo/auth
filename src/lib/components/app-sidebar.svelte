@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import UserRoundIcon from '@lucide/svelte/icons/user-round';
 	import UsersRoundIcon from '@lucide/svelte/icons/users-round';
@@ -15,10 +16,13 @@
 		collapsible = 'icon',
 		user,
 		organizations,
+		studioUrl,
 		...restProps
 	}: ComponentProps<typeof Sidebar.Root> & {
 		user: ComponentProps<typeof ContextSwitcher>['user'] & ComponentProps<typeof NavUser>['user'];
 		organizations: ComponentProps<typeof ContextSwitcher>['organizations'];
+		// The Studio people come here from, for the way back.
+		studioUrl: string;
 	} = $props();
 
 	// The address says which one is being looked at: /@acme and below is Acme.
@@ -46,6 +50,17 @@
 	<Sidebar.Content>
 		<Sidebar.Group>
 			<Sidebar.Menu>
+				<!-- The way out: people arrive here from Studio and need a way back. -->
+				<Sidebar.MenuItem>
+					<Sidebar.MenuButton tooltipContent="Back to Studio">
+						{#snippet child({ props })}
+							<a href={studioUrl} {...props}>
+								<ArrowLeftIcon />
+								<span>Back to Studio</span>
+							</a>
+						{/snippet}
+					</Sidebar.MenuButton>
+				</Sidebar.MenuItem>
 				{#each pages as item (item.title)}
 					<Sidebar.MenuItem>
 						<Sidebar.MenuButton
