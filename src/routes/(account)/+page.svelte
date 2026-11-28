@@ -1,12 +1,39 @@
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
+	import { authClient } from '#lib/auth-client.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
+	import type { PageProps } from './$types';
 
-	// Stub: the form is here, but nothing is sent yet.
-	function onsubmit(event: SubmitEvent) {
+	let { data }: PageProps = $props();
+
+	// The form starts out as what is saved, and goes back to it when that changes.
+	let name = $derived(data.user.name);
+	let username = $derived(data.user.username);
+	let error = $state('');
+	let saved = $state(false);
+	let pending = $state(false);
+
+	async function onsubmit(event: SubmitEvent) {
 		event.preventDefault();
+		error = '';
+		saved = false;
+		pending = true;
+
+		const result = await authClient.updateUser({ name: name.trim(), username });
+
+		pending = false;
+
+		if (result.error) {
+			error = result.error.message ?? 'Could not save.';
+			return;
+		}
+
+		// Reload the server data, so the sidebar shows the new name too.
+		await invalidateAll();
+		saved = true;
 	}
 </script>
 
@@ -27,7 +54,15 @@
 				<Field.Group>
 					<Field.Field>
 						<Field.Label for="name">Full name</Field.Label>
-						<Input id="name" name="name" type="text" autocomplete="name" />
+						<Input
+							id="name"
+							name="name"
+							type="text"
+							autocomplete="name"
+							maxlength={100}
+							bind:value={name}
+							oninput={() => (saved = false)}
+						/>
 					</Field.Field>
 					<Field.Field>
 						<Field.Label for="username">Username</Field.Label>
@@ -39,10 +74,18 @@
 							autocapitalize="none"
 							spellcheck="false"
 							required
+							bind:value={username}
+							oninput={() => (saved = false)}
 						/>
+						<Field.Description>Lowercase letters, digits and hyphens.</Field.Description>
 					</Field.Field>
 					<Field.Field orientation="horizontal">
-						<Button type="submit">Save</Button>
+						<Button type="submit" disabled={pending}>Save</Button>
+						{#if error}
+							<Field.Error>{error}</Field.Error>
+						{:else if saved}
+							<span class="text-sm text-muted-foreground">Saved.</span>
+						{/if}
 					</Field.Field>
 				</Field.Group>
 			</form>

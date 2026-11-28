@@ -18,6 +18,8 @@ export const auth = betterAuth({
 	emailAndPassword: {
 		enabled: true
 	},
+	// A person can delete their own account, after giving their password once more.
+	user: { deleteUser: { enabled: true } },
 	// Everyone has a username: it is how a person is named in addresses. The plugin below
 	// checks one that is given; this refuses an account without one.
 	databaseHooks: {
@@ -25,6 +27,14 @@ export const auth = betterAuth({
 			create: {
 				before: async (user) => {
 					if (!(user as { username?: string }).username) {
+						throw new APIError('BAD_REQUEST', { message: 'Choose a username.' });
+					}
+				}
+			},
+			// And nobody ends up without one later: a change may replace it, never remove it.
+			update: {
+				before: async (changes) => {
+					if ('username' in changes && !(changes as { username?: string | null }).username) {
 						throw new APIError('BAD_REQUEST', { message: 'Choose a username.' });
 					}
 				}
