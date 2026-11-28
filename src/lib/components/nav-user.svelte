@@ -54,7 +54,7 @@
 			<DropdownMenu.Content
 				class="w-(--bits-dropdown-menu-anchor-width) min-w-56 rounded-lg"
 				side={sidebar.isMobile ? "bottom" : "right"}
-				align="end"
+				align="start"
 				sideOffset={4}
 			>
 				<DropdownMenu.Label class="p-0 font-normal">
