@@ -1,16 +1,15 @@
 <script lang="ts">
 	import AppSidebar from '#lib/components/app-sidebar.svelte';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	// Stub: nobody can sign in yet, so the sidebar shows a made-up person and organization.
+	import { organizations, user } from '#lib/stub.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
-
-	// Stub: nobody can sign in yet, so the sidebar shows a made-up person.
-	const user = { name: 'Your Name', email: 'you@example.com' };
 </script>
 
 <Sidebar.Provider>
-	<AppSidebar {user} />
+	<AppSidebar {user} {organizations} />
 	<Sidebar.Inset>
 		<header
 			class="flex h-16 shrink-0 items-center gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
