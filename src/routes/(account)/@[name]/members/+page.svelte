@@ -18,16 +18,16 @@
 </script>
 
 <svelte:head>
-	<title>People · {data.account.name} · Kodentuzo</title>
+	<title>Members · {data.organization.name} · Kodentuzo</title>
 </svelte:head>
 
 <div class="flex w-full max-w-xl flex-col gap-6">
-	<h1 class="text-xl font-semibold">People</h1>
+	<h1 class="text-xl font-semibold">Members</h1>
 
 	<Card.Root>
 		<Card.Header>
-			<Card.Title>Members</Card.Title>
-			<Card.Description>Everyone in {data.account.name}</Card.Description>
+			<Card.Title>People</Card.Title>
+			<Card.Description>Everyone in {data.organization.name}</Card.Description>
 		</Card.Header>
 		<Card.Content>
 			<Table.Root>
@@ -56,7 +56,7 @@
 	<Card.Root>
 		<Card.Header>
 			<Card.Title>Invite someone</Card.Title>
-			<Card.Description>They get a link to join {data.account.name}</Card.Description>
+			<Card.Description>They get a link to join {data.organization.name}</Card.Description>
 		</Card.Header>
 		<Card.Content>
 			<form {onsubmit}>

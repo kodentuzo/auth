@@ -24,7 +24,7 @@
 	<Sidebar.MenuItem class="flex items-center gap-1">
 		<Sidebar.MenuButton size="lg" class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden!">
 			{#snippet child({ props })}
-				<a href="/@{user.username}" {...props}>
+				<a href="/" {...props}>
 					<Avatar.Root class="size-8 rounded-lg">
 						{#if user.image}
 							<Avatar.Image src={user.image} alt={user.name} />

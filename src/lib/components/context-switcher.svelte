@@ -58,7 +58,7 @@
 				side={sidebar.isMobile ? 'bottom' : 'right'}
 				sideOffset={4}
 			>
-				<DropdownMenu.Item onSelect={() => goto(`/@${user.username}`)} class="gap-2 p-2">
+				<DropdownMenu.Item onSelect={() => goto('/')} class="gap-2 p-2">
 					<div class="flex size-6 items-center justify-center rounded-md border">
 						<UserRoundIcon class="size-3.5" />
 					</div>

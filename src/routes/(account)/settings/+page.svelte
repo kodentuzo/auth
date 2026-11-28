@@ -11,11 +11,11 @@
 </script>
 
 <svelte:head>
-	<title>Security · Kodentuzo</title>
+	<title>Settings · Kodentuzo</title>
 </svelte:head>
 
 <div class="flex w-full max-w-xl flex-col gap-6">
-	<h1 class="text-xl font-semibold">Security</h1>
+	<h1 class="text-xl font-semibold">Settings</h1>
 
 	<Card.Root>
 		<Card.Header>
@@ -74,6 +74,19 @@
 					</Field.Field>
 				</Field.Group>
 			</form>
+		</Card.Content>
+	</Card.Root>
+
+	<Card.Root>
+		<Card.Header>
+			<Card.Title>Delete account</Card.Title>
+			<Card.Description>
+				Removes your account for good. You leave every organization you are in.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content>
+			<!-- Stub: nothing is deleted yet. -->
+			<Button type="button" variant="destructive">Delete account</Button>
 		</Card.Content>
 	</Card.Root>
 </div>

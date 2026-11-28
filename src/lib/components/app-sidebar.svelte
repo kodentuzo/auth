@@ -1,6 +1,5 @@
 <script lang="ts">
 	import SettingsIcon from '@lucide/svelte/icons/settings';
-	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import UserRoundIcon from '@lucide/svelte/icons/user-round';
 	import UsersRoundIcon from '@lucide/svelte/icons/users-round';
 	import { page } from '$app/state';
@@ -28,19 +27,16 @@
 		return organizations.find((organization) => organization.slug === slug) ?? null;
 	});
 
-	// Split by purpose. For a person: how they appear, and how they get in.
-	// For an organization: what it is, and who is in it.
-	const pages = $derived(
-		current
-			? [
-					{ title: 'General', url: `/@${current.slug}`, icon: SettingsIcon },
-					{ title: 'People', url: `/@${current.slug}/people`, icon: UsersRoundIcon }
-				]
-			: [
-					{ title: 'Profile', url: `/@${user.username}`, icon: UserRoundIcon },
-					{ title: 'Security', url: `/@${user.username}/security`, icon: ShieldCheckIcon }
-				]
-	);
+	// The same pages for both, at the front for the person and under /@name for an organization.
+	// An organization has one more: who is in it.
+	const pages = $derived.by(() => {
+		const base = current ? `/@${current.slug}` : '';
+		return [
+			{ title: 'Profile', url: base || '/', icon: UserRoundIcon },
+			{ title: 'Settings', url: `${base}/settings`, icon: SettingsIcon },
+			...(current ? [{ title: 'Members', url: `${base}/members`, icon: UsersRoundIcon }] : [])
+		];
+	});
 </script>
 
 <Sidebar.Root bind:ref {collapsible} {...restProps}>
