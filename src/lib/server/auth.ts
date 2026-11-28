@@ -1,9 +1,10 @@
+import { oauthProvider } from '@better-auth/oauth-provider';
 import { betterAuth } from 'better-auth';
 import { APIError } from 'better-auth/api';
-import { username } from 'better-auth/plugins';
+import { jwt, username } from 'better-auth/plugins';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
-import { BETTER_AUTH_SECRET, BETTER_AUTH_URL } from '$app/env/private';
+import { BETTER_AUTH_SECRET, BETTER_AUTH_URL, STUDIO_URL } from '$app/env/private';
 import { pool } from './db.js';
 
 // A username is a person's name in addresses, such as /@ada. Organizations are named the same
@@ -41,6 +42,9 @@ export const auth = betterAuth({
 			}
 		}
 	},
+	// The jwt plugin would hand out tokens of its own at /token. Apps get theirs from the
+	// sign-in server below and nowhere else.
+	disabledPaths: ['/token'],
 	// Ids are uuids, as everywhere else in Kodentuzo.
 	advanced: { database: { generateId: 'uuid' } },
 	// sveltekitCookies must stay last: it sets cookies for calls made on the server.
@@ -53,6 +57,23 @@ export const auth = betterAuth({
 			// There is no second, differently written form of a username.
 			validationOrder: { username: 'post-normalization' },
 			displayUsername: false
+		}),
+		// Auth is also where other apps sign people in: Studio sends someone here, they sign in,
+		// and Auth sends them back with proof of who they are. The plugin needs the jwt plugin
+		// to sign that proof.
+		jwt({ disableSettingJwtHeader: true }),
+		oauthProvider({
+			loginPage: '/sign-in',
+			consentPage: '/consent',
+			// Which apps may sign in is settled in ./apps.ts, from Auth's own settings. Nobody
+			// adds, changes or even lists one from outside, signed in or not.
+			clientPrivileges: () => false,
+			// A return address over plain http is refused unless it is Studio's own, so that a
+			// stack without https, such as one in development, still works.
+			allowInsecureRedirectUri: (url) => url.origin === STUDIO_URL,
+			// The username goes along with the name and email an app is told.
+			customIdTokenClaims: ({ user }) => ({ preferred_username: user.username }),
+			customUserInfoClaims: ({ user }) => ({ preferred_username: user.username })
 		}),
 		sveltekitCookies(getRequestEvent)
 	]

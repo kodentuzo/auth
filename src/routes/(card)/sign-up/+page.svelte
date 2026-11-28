@@ -5,6 +5,7 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { authClient } from '#lib/auth-client.js';
 
 	let username = $state('');
@@ -34,6 +35,9 @@
 			error = result.error.message ?? 'Could not create the account.';
 			return;
 		}
+
+		// Someone an app sent here is on their way back to it already.
+		if ((result.data as { redirect?: boolean } | null)?.redirect) return;
 
 		// Signing up also signs in. Reload the server data, so the guard sees the session.
 		await goto('/', { invalidateAll: true });
@@ -113,7 +117,7 @@
 					{/if}
 					<Button type="submit" disabled={pending}>Create account</Button>
 					<Field.Description class="text-center">
-						Already have an account? <a href="/sign-in">Sign in</a>
+						Already have an account? <a href="/sign-in{page.url.search}">Sign in</a>
 					</Field.Description>
 				</Field.Field>
 			</Field.Group>

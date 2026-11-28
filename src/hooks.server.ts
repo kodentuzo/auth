@@ -2,6 +2,7 @@ import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
 import { getMigrations } from 'better-auth/db/migration';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
+import { ensureStudioApp } from '#lib/server/apps.js';
 import { auth } from '#lib/server/auth.js';
 import { ensureDatabase } from '#lib/server/db.js';
 
@@ -12,6 +13,9 @@ export const init: ServerInit = async () => {
 	// The tables, which Better Auth looks after itself.
 	const { runMigrations } = await getMigrations(auth.options);
 	await runMigrations();
+
+	// The Studio that signs in through Auth, as the settings describe it.
+	await ensureStudioApp();
 };
 
 // Every request passes through here before any page or endpoint runs. It only finds out who is

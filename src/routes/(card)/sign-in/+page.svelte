@@ -5,6 +5,7 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { authClient } from '#lib/auth-client.js';
 
 	let email = $state('');
@@ -25,6 +26,9 @@
 			error = result.error.message ?? 'Could not sign in.';
 			return;
 		}
+
+		// Someone an app sent here is on their way back to it already.
+		if ((result.data as { redirect?: boolean } | null)?.redirect) return;
 
 		// Reload the server data, so the guard sees the new session.
 		await goto('/', { invalidateAll: true });
@@ -77,7 +81,7 @@
 					{/if}
 					<Button type="submit" disabled={pending}>Sign in</Button>
 					<Field.Description class="text-center">
-						Don't have an account? <a href="/sign-up">Sign up</a>
+						Don't have an account? <a href="/sign-up{page.url.search}">Sign up</a>
 					</Field.Description>
 				</Field.Field>
 			</Field.Group>

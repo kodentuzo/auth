@@ -10,6 +10,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
+		"db:seed": "node --env-file=.env scripts/seed.ts",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
@@ -36,6 +37,7 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@better-auth/oauth-provider": "1.7.28",
 		"better-auth": "^1.7.28",
 		"pg": "^8.23.1"
 	}
