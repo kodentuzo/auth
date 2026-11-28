@@ -11,15 +11,15 @@
 </script>
 
 <svelte:head>
-	<title>Account · Kodentuzo</title>
+	<title>Profile · Kodentuzo</title>
 </svelte:head>
 
 <div class="flex w-full max-w-xl flex-col gap-6">
-	<h1 class="text-xl font-semibold">Account</h1>
+	<h1 class="text-xl font-semibold">Profile</h1>
 
 	<Card.Root>
 		<Card.Header>
-			<Card.Title>Profile</Card.Title>
+			<Card.Title>About you</Card.Title>
 			<Card.Description>How you appear across Kodentuzo</Card.Description>
 		</Card.Header>
 		<Card.Content>
@@ -41,50 +41,8 @@
 							required
 						/>
 					</Field.Field>
-					<Field.Field>
-						<Field.Label for="email">Email</Field.Label>
-						<Input id="email" name="email" type="email" autocomplete="email" required />
-					</Field.Field>
 					<Field.Field orientation="horizontal">
 						<Button type="submit">Save</Button>
-					</Field.Field>
-				</Field.Group>
-			</form>
-		</Card.Content>
-	</Card.Root>
-
-	<Card.Root>
-		<Card.Header>
-			<Card.Title>Password</Card.Title>
-			<Card.Description>Enter your current password to set a new one</Card.Description>
-		</Card.Header>
-		<Card.Content>
-			<form {onsubmit}>
-				<Field.Group>
-					<Field.Field>
-						<Field.Label for="current-password">Current password</Field.Label>
-						<Input
-							id="current-password"
-							name="current-password"
-							type="password"
-							autocomplete="current-password"
-							required
-						/>
-					</Field.Field>
-					<Field.Field>
-						<Field.Label for="new-password">New password</Field.Label>
-						<Input
-							id="new-password"
-							name="new-password"
-							type="password"
-							autocomplete="new-password"
-							minlength={8}
-							required
-						/>
-						<Field.Description>Must be at least 8 characters long.</Field.Description>
-					</Field.Field>
-					<Field.Field orientation="horizontal">
-						<Button type="submit">Change password</Button>
 					</Field.Field>
 				</Field.Group>
 			</form>
