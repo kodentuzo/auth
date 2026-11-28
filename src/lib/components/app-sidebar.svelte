@@ -1,5 +1,4 @@
 <script lang="ts">
-	import LogOutIcon from '@lucide/svelte/icons/log-out';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import UserRoundIcon from '@lucide/svelte/icons/user-round';
@@ -7,6 +6,7 @@
 	import { page } from '$app/state';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import ContextSwitcher from './context-switcher.svelte';
+	import NavUser from './nav-user.svelte';
 	import type { ComponentProps } from 'svelte';
 
 	// Studio's frame, with a switcher on top: the pages are about the person, or about one of
@@ -18,7 +18,7 @@
 		organizations,
 		...restProps
 	}: ComponentProps<typeof Sidebar.Root> & {
-		user: ComponentProps<typeof ContextSwitcher>['user'];
+		user: ComponentProps<typeof ContextSwitcher>['user'] & ComponentProps<typeof NavUser>['user'];
 		organizations: ComponentProps<typeof ContextSwitcher>['organizations'];
 	} = $props();
 
@@ -69,19 +69,7 @@
 		</Sidebar.Group>
 	</Sidebar.Content>
 	<Sidebar.Footer>
-		<Sidebar.Menu>
-			<Sidebar.MenuItem>
-				<!-- Stub: there is no session to end yet, so this only leads to the sign-in page. -->
-				<Sidebar.MenuButton tooltipContent="Sign out">
-					{#snippet child({ props })}
-						<a href="/sign-in" {...props}>
-							<LogOutIcon />
-							<span>Sign out</span>
-						</a>
-					{/snippet}
-				</Sidebar.MenuButton>
-			</Sidebar.MenuItem>
-		</Sidebar.Menu>
+		<NavUser {user} />
 	</Sidebar.Footer>
 	<Sidebar.Rail />
 </Sidebar.Root>
