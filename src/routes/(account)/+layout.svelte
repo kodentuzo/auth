@@ -1,0 +1,24 @@
+<script lang="ts">
+	import AppSidebar from '#lib/components/app-sidebar.svelte';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import type { LayoutProps } from './$types';
+
+	let { children }: LayoutProps = $props();
+
+	// Stub: nobody can sign in yet, so the sidebar shows a made-up person.
+	const user = { name: 'Your Name', email: 'you@example.com' };
+</script>
+
+<Sidebar.Provider>
+	<AppSidebar {user} />
+	<Sidebar.Inset>
+		<header
+			class="flex h-16 shrink-0 items-center gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+		>
+			<Sidebar.Trigger class="-ms-1" />
+		</header>
+		<div class="flex flex-1 flex-col gap-4 p-4 pt-0">
+			{@render children()}
+		</div>
+	</Sidebar.Inset>
+</Sidebar.Provider>
