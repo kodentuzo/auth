@@ -5,7 +5,9 @@
 
 	// The foot of the sidebar: who is signed in, leading to their own pages, and signing out.
 	// When the sidebar is collapsed only signing out is left.
-	let { user }: { user: { name: string; email: string; image?: string | null } } = $props();
+	let {
+		user
+	}: { user: { name: string; username: string; email: string; image?: string | null } } = $props();
 
 	// Up to two initials, shown when the user has no picture.
 	const initials = $derived(
@@ -22,7 +24,7 @@
 	<Sidebar.MenuItem class="flex items-center gap-1">
 		<Sidebar.MenuButton size="lg" class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden!">
 			{#snippet child({ props })}
-				<a href="/" {...props}>
+				<a href="/@{user.username}" {...props}>
 					<Avatar.Root class="size-8 rounded-lg">
 						{#if user.image}
 							<Avatar.Image src={user.image} alt={user.name} />

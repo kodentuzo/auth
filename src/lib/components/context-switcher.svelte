@@ -46,7 +46,7 @@
 						</div>
 						<div class="grid flex-1 text-start text-sm leading-tight">
 							<span class="truncate font-medium">{(current ?? user).name}</span>
-							<span class="truncate text-xs">{current ? current.slug : user.username}</span>
+							<span class="truncate text-xs">@{current ? current.slug : user.username}</span>
 						</div>
 						<ChevronsUpDownIcon class="ms-auto" />
 					</Sidebar.MenuButton>
@@ -58,7 +58,7 @@
 				side={sidebar.isMobile ? 'bottom' : 'right'}
 				sideOffset={4}
 			>
-				<DropdownMenu.Item onSelect={() => goto('/')} class="gap-2 p-2">
+				<DropdownMenu.Item onSelect={() => goto(`/@${user.username}`)} class="gap-2 p-2">
 					<div class="flex size-6 items-center justify-center rounded-md border">
 						<UserRoundIcon class="size-3.5" />
 					</div>
@@ -69,7 +69,7 @@
 				</DropdownMenu.Item>
 				{#each organizations as organization (organization.slug)}
 					<DropdownMenu.Item
-						onSelect={() => goto(`/organizations/${organization.slug}`)}
+						onSelect={() => goto(`/@${organization.slug}`)}
 						class="gap-2 p-2"
 					>
 						<div class="flex size-6 items-center justify-center rounded-md border">

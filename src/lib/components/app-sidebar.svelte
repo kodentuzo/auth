@@ -22,9 +22,9 @@
 		organizations: ComponentProps<typeof ContextSwitcher>['organizations'];
 	} = $props();
 
-	// The address says which one is being looked at: /organizations/acme and below is Acme.
+	// The address says which one is being looked at: /@acme and below is Acme.
 	const current = $derived.by(() => {
-		const slug = page.url.pathname.match(/^\/organizations\/([^/]+)/)?.[1];
+		const slug = page.url.pathname.match(/^\/@([^/]+)/)?.[1];
 		return organizations.find((organization) => organization.slug === slug) ?? null;
 	});
 
@@ -33,12 +33,12 @@
 	const pages = $derived(
 		current
 			? [
-					{ title: 'General', url: `/organizations/${current.slug}`, icon: SettingsIcon },
-					{ title: 'People', url: `/organizations/${current.slug}/people`, icon: UsersRoundIcon }
+					{ title: 'General', url: `/@${current.slug}`, icon: SettingsIcon },
+					{ title: 'People', url: `/@${current.slug}/people`, icon: UsersRoundIcon }
 				]
 			: [
-					{ title: 'Profile', url: '/', icon: UserRoundIcon },
-					{ title: 'Security', url: '/security', icon: ShieldCheckIcon }
+					{ title: 'Profile', url: `/@${user.username}`, icon: UserRoundIcon },
+					{ title: 'Security', url: `/@${user.username}/security`, icon: ShieldCheckIcon }
 				]
 	);
 </script>

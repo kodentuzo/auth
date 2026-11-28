@@ -3,9 +3,8 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
-	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { organization }: { organization: { handle: string; name: string } } = $props();
 
 	// Stub: the form is here, but nothing is sent yet.
 	function onsubmit(event: SubmitEvent) {
@@ -14,7 +13,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.organization.name} · Kodentuzo</title>
+	<title>{organization.name} · Kodentuzo</title>
 </svelte:head>
 
 <div class="flex w-full max-w-xl flex-col gap-6">
@@ -30,11 +29,11 @@
 				<Field.Group>
 					<Field.Field>
 						<Field.Label for="name">Name</Field.Label>
-						<Input id="name" name="name" type="text" value={data.organization.name} required />
+						<Input id="name" name="name" type="text" value={organization.name} required />
 					</Field.Field>
 					<Field.Field>
 						<Field.Label for="slug">Slug</Field.Label>
-						<Input id="slug" name="slug" type="text" value={data.organization.slug} disabled />
+						<Input id="slug" name="slug" type="text" value={organization.handle} disabled />
 						<Field.Description>Used in addresses. It cannot be changed.</Field.Description>
 					</Field.Field>
 					<Field.Field orientation="horizontal">
