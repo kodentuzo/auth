@@ -1,11 +1,14 @@
 <script lang="ts">
 	import AppSidebar from '#lib/components/app-sidebar.svelte';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
-	// Stub: nobody can sign in yet, so the sidebar shows a made-up person and organization.
-	import { organizations, user } from '#lib/stub.js';
+	// Stub: the organization is made up. The person is the one signed in.
+	import { organizations } from '#lib/stub.js';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
+
+	// Until someone adds their full name, their username stands in for it.
+	const user = $derived({ ...data.user, name: data.user.name || data.user.username });
 </script>
 
 <Sidebar.Provider>

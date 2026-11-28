@@ -4,9 +4,39 @@
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 
-	// Stub: the form is here, but nothing is sent yet.
-	function onsubmit(event: SubmitEvent) {
+	import { goto } from '$app/navigation';
+	import { authClient } from '#lib/auth-client.js';
+
+	let username = $state('');
+	let email = $state('');
+	let password = $state('');
+	let confirmPassword = $state('');
+	let error = $state('');
+	let pending = $state(false);
+
+	async function onsubmit(event: SubmitEvent) {
 		event.preventDefault();
+		error = '';
+
+		if (password !== confirmPassword) {
+			error = 'The passwords do not match.';
+			return;
+		}
+
+		pending = true;
+
+		// The full name is added later, on the profile page.
+		const result = await authClient.signUp.email({ name: '', username, email, password });
+
+		pending = false;
+
+		if (result.error) {
+			error = result.error.message ?? 'Could not create the account.';
+			return;
+		}
+
+		// Signing up also signs in. Reload the server data, so the guard sees the session.
+		await goto('/', { invalidateAll: true });
 	}
 </script>
 
@@ -32,7 +62,9 @@
 						autocapitalize="none"
 						spellcheck="false"
 						required
+						bind:value={username}
 					/>
+					<Field.Description>Lowercase letters, digits and hyphens.</Field.Description>
 				</Field.Field>
 				<Field.Field>
 					<Field.Label for="email">Email</Field.Label>
@@ -43,6 +75,7 @@
 						autocomplete="email"
 						placeholder="m@example.com"
 						required
+						bind:value={email}
 					/>
 				</Field.Field>
 				<Field.Field>
@@ -56,6 +89,7 @@
 								autocomplete="new-password"
 								minlength={8}
 								required
+								bind:value={password}
 							/>
 						</Field.Field>
 						<Field.Field>
@@ -67,13 +101,17 @@
 								autocomplete="new-password"
 								minlength={8}
 								required
+								bind:value={confirmPassword}
 							/>
 						</Field.Field>
 					</Field.Field>
 					<Field.Description>Must be at least 8 characters long.</Field.Description>
 				</Field.Field>
 				<Field.Field>
-					<Button type="submit">Create account</Button>
+					{#if error}
+						<Field.Error>{error}</Field.Error>
+					{/if}
+					<Button type="submit" disabled={pending}>Create account</Button>
 					<Field.Description class="text-center">
 						Already have an account? <a href="/sign-in">Sign in</a>
 					</Field.Description>

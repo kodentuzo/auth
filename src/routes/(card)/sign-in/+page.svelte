@@ -4,9 +4,30 @@
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 
-	// Stub: the form is here, but nothing is sent yet.
-	function onsubmit(event: SubmitEvent) {
+	import { goto } from '$app/navigation';
+	import { authClient } from '#lib/auth-client.js';
+
+	let email = $state('');
+	let password = $state('');
+	let error = $state('');
+	let pending = $state(false);
+
+	async function onsubmit(event: SubmitEvent) {
 		event.preventDefault();
+		error = '';
+		pending = true;
+
+		const result = await authClient.signIn.email({ email, password });
+
+		pending = false;
+
+		if (result.error) {
+			error = result.error.message ?? 'Could not sign in.';
+			return;
+		}
+
+		// Reload the server data, so the guard sees the new session.
+		await goto('/', { invalidateAll: true });
 	}
 </script>
 
@@ -31,6 +52,7 @@
 						autocomplete="email"
 						placeholder="m@example.com"
 						required
+						bind:value={email}
 					/>
 				</Field.Field>
 				<Field.Field>
@@ -46,10 +68,14 @@
 						type="password"
 						autocomplete="current-password"
 						required
+						bind:value={password}
 					/>
 				</Field.Field>
 				<Field.Field>
-					<Button type="submit">Sign in</Button>
+					{#if error}
+						<Field.Error>{error}</Field.Error>
+					{/if}
+					<Button type="submit" disabled={pending}>Sign in</Button>
 					<Field.Description class="text-center">
 						Don't have an account? <a href="/sign-up">Sign up</a>
 					</Field.Description>

@@ -1,6 +1,4 @@
-// Stub: made-up data, standing in until accounts and organizations are real.
-
-export const user = { name: 'Your Name', username: 'you', email: 'you@example.com' };
+// Stub: made-up data, standing in until organizations are real.
 
 export const organizations = [{ slug: 'acme', name: 'Acme' }];
 

@@ -2,6 +2,8 @@
 	import LogOutIcon from '@lucide/svelte/icons/log-out';
 	import * as Avatar from '#lib/components/ui/avatar/index.js';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import { goto } from '$app/navigation';
+	import { authClient } from '#lib/auth-client.js';
 
 	// The foot of the sidebar: who is signed in, leading to their own pages, and signing out.
 	// When the sidebar is collapsed only signing out is left.
@@ -18,6 +20,11 @@
 			.map((part) => part[0]?.toUpperCase())
 			.join('')
 	);
+
+	async function signOut() {
+		await authClient.signOut();
+		await goto('/sign-in', { invalidateAll: true });
+	}
 </script>
 
 <Sidebar.Menu>
@@ -38,13 +45,13 @@
 				</a>
 			{/snippet}
 		</Sidebar.MenuButton>
-		<!-- Stub: there is no session to end yet, so this only leads to the sign-in page. -->
-		<Sidebar.MenuButton tooltipContent="Sign out" class="size-8 flex-none justify-center p-2">
-			{#snippet child({ props })}
-				<a href="/sign-in" aria-label="Sign out" title="Sign out" {...props}>
-					<LogOutIcon />
-				</a>
-			{/snippet}
+		<Sidebar.MenuButton
+			tooltipContent="Sign out"
+			class="size-8 flex-none justify-center p-2"
+			aria-label="Sign out"
+			onclick={signOut}
+		>
+			<LogOutIcon />
 		</Sidebar.MenuButton>
 	</Sidebar.MenuItem>
 </Sidebar.Menu>
