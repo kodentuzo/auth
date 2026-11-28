@@ -45,8 +45,13 @@ export const auth = betterAuth({
 	// The jwt plugin would hand out tokens of its own at /token. Apps get theirs from the
 	// sign-in server below and nowhere else.
 	disabledPaths: ['/token'],
-	// Ids are uuids, as everywhere else in Kodentuzo.
-	advanced: { database: { generateId: 'uuid' } },
+	advanced: {
+		// Ids are uuids, as everywhere else in Kodentuzo.
+		database: { generateId: 'uuid' },
+		// Cookies named for Auth alone. A browser keeps cookies by host and not by port, so on
+		// one machine Auth and Studio would otherwise overwrite each other's session.
+		cookiePrefix: 'kodentuzo-auth'
+	},
 	// sveltekitCookies must stay last: it sets cookies for calls made on the server.
 	plugins: [
 		username({
